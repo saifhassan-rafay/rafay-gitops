@@ -1,0 +1,64 @@
+apiVersion: infra.k8smgmt.io/v3
+kind: Cluster
+metadata:
+  name: saif-tf
+  project: saif
+spec:
+  blueprintConfig:
+    name: minimal
+    version: 5.0.0
+  cloudCredentials: saif-cred
+  config:
+    accessConfig:
+      authenticationMode: API_AND_CONFIG_MAP
+      bootstrapClusterCreatorAdminPermissions: true
+    addons:
+    - name: aws-ebs-csi-driver
+      version: latest
+    - name: coredns
+      version: v1.14.7-eksbuild.42
+    - name: kube-proxy
+      version: v1.36.0-eksbuild.71
+    - name: vpc-cni
+      version: v1.23.3-eksbuild.2
+    deleteProtection: {}
+    managedNodeGroups:
+    - amiFamily: AmazonLinux2023
+      desiredCapacity: 1
+      disableIMDSv1: false
+      disablePodIMDS: false
+      ebsOptimized: false
+      efaEnabled: false
+      enableDetailedMonitoring: false
+      instanceTypes:
+      - t3.large
+      maxSize: 1
+      minSize: 0
+      name: rafay
+      spot: false
+      tags:
+        email: saif.hassan@rafay.co
+        env: dev
+      version: "1.36"
+      volumeEncrypted: false
+      volumeSize: 80
+      volumeType: gp3
+    metadata:
+      name: saif-tf
+      region: us-west-2
+      tags:
+        email: saif.hassan@rafay.co
+        env: dev
+      version: "1.36"
+    network:
+      cni:
+        name: aws-cni
+    vpc:
+      autoAllocateIPv6: false
+      cidr: 192.168.0.0/16
+      clusterEndpoints:
+        privateAccess: true
+        publicAccess: false
+      nat:
+        gateway: Single
+  type: aws-eks
