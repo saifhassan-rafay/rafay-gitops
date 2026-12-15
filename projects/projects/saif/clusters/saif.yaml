@@ -1,6 +1,8 @@
 apiVersion: infra.k8smgmt.io/v3
 kind: Cluster
 metadata:
+  labels:
+    gitops-test: "true"
   name: saif
   project: saif
 spec:
