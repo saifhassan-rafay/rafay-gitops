@@ -1,0 +1,13 @@
+apiVersion: gitops.k8smgmt.io/v3
+kind: Agent
+metadata:
+  labels:
+    env: dev
+  name: saif-gitops
+  project: saif
+spec:
+  active: true
+  cluster:
+    name: saif-tf
+  type: Cluster
+  version: r4.3.1

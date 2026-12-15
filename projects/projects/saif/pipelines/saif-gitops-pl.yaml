@@ -1,0 +1,35 @@
+apiVersion: gitops.k8smgmt.io/v3
+kind: Pipeline
+metadata:
+  name: saif-gitops-pl
+  project: saif
+spec:
+  active: true
+  stages:
+  - config:
+      destinationRepo: {}
+      excludedResources:
+      - name: InfraProvisioner
+      - name: Repository
+      gitToSystemSync: true
+      includedResources:
+      - name: '*'
+      sourceAsDestination: true
+      sourceRepo:
+        path:
+          name: projects
+        repository: saif-gitops-repo
+        revision: main
+      systemToGitSync: true
+    name: saif-gitops-sg
+    type: SystemSync
+  triggers:
+  - config:
+      repo:
+        paths:
+        - name: projects
+        provider: Github
+        repository: saif-gitops-repo
+        revision: main
+    name: saif-gitops-tg
+    type: Webhook
